@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Salvadoreños Dijeron</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-deep:#070213;
+    --bg-purple:#1a0b3d;
+    --bg-blue:#160a52;
+    --panel-black:#05030a;
+
+    --gold:#ffd34d;
+    --gold-dark:#c98e0a;
+    --cyan:#00e5ff;
+    --magenta:#ff2ec4;
+    --red:#ff1f3d;
+
+    --card-blue-1:#2670d8;
+    --card-blue-2:#0a2f73;
+
+    --font-display:'Anton', sans-serif;
+    --font-body:'Poppins', sans-serif;
+    --font-led:'Orbitron', sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0; min-height:100vh;
+    background:var(--bg-deep);
+    color:#fff;
+    font-family:var(--font-body);
+    overflow-x:hidden;
+  }
+
+  /* ===================== FONDO DE ESTUDIO DE TV ===================== */
+  .stage-bg{
+    position:fixed; inset:0; z-index:-2; overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,211,77,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-purple) 45%, var(--bg-blue) 75%, #0a0420 100%);
+  }
+  .spotlight{
+    position:absolute; width:60vw; height:60vw; border-radius:50%;
+    filter:blur(60px); opacity:.35; mix-blend-mode:screen;
+    animation:driftLight 18s ease-in-out infinite alternate;
+  }
+  .spotlight-1{ background:radial-gradient(circle, var(--cyan), transparent 70%); top:-20%; left:-15%; }
+  .spotlight-2{ background:radial-gradient(circle, var(--magenta), transparent 70%); top:-10%; right:-15%; animation-delay:4s; }
+  @keyframes driftLight{
+    from{ transform:translate(0,0) scale(1); }
+    to{ transform:translate(4%, 6%) scale(1.15); }
+  }
+  .floor-grid{
+    position:absolute; left:0; right:0; bottom:0; height:45%;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 80px);
+    -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.6), transparent);
+    mask-image:linear-gradient(to top, rgba(0,0,0,.6), transparent);
+    transform:perspective(300px) rotateX(55deg);
+    transform-origin:bottom;
+  }
+
+  /* ===================== ENCABEZADO ===================== */
+  .show-header{
+    text-align:center;
+    padding:22px 16px 10px;
+    position:relative;
+    z-index:1;
+  }
+  .show-title{
+    font-family:var(--font-display);
+    font-size:clamp(1.8rem, 4.2vw, 3.4rem);
+    letter-spacing:3px;
+    margin:0;
+    color:#fff;
+    text-shadow:
+      0 0 8px rgba(255,211,77,.8),
+      0 0 22px rgba(255,211,77,.5),
+      0 4px 0 rgba(0,0,0,.4);
+  }
+  .show-title span{ color:var(--gold); }
+
+  .question-banner{
+    display:inline-block;
+    margin-top:14px;
+    max-width:min(900px, 92vw);
+    background:linear-gradient(180deg, #1c1140, #0c0726);
+    border:2px solid var(--gold-dark);
+    border-radius:14px;
+    padding:12px 26px;
+    font-weight:600;
+    font-size:clamp(.95rem, 1.6vw, 1.25rem);
+    box-shadow:0 0 18px rgba(255,211,77,.25), inset 0 0 12px rgba(0,0,0,.6);
+  }
+  .question-banner b{ color:var(--gold); }
+
+  /* ===================== AREA DE JUEGO ===================== */
+  .game-area{
+    position:relative; z-index:1;
+    max-width:1300px; margin:0 auto;
+    padding:18px 16px 10px;
+  }
+
+  .scoreboard-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:26px;
+    flex-wrap:wrap;
+  }
+
+  .team-panel{
+    flex:0 0 auto;
+    display:flex; flex-direction:column; align-items:center;
+    gap:8px;
+    padding:14px 18px;
+    border-radius:16px;
+    background:linear-gradient(160deg, #150a35, #0a0420);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .team-label{
+    font-family:var(--font-display);
+    letter-spacing:2px;
+    font-size:clamp(.85rem,1.2vw,1.1rem);
+    color:#cfd2ff;
+  }
+
+  .led-display{
+    font-family:var(--font-led);
+    font-weight:900;
+    letter-spacing:3px;
+    background:#000;
+    border:3px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    padding:8px 16px;
+    text-align:center;
+    min-width:120px;
+    color:var(--led-color, var(--gold));
+    text-shadow:0 0 6px var(--led-color, var(--gold)), 0 0 16px var(--led-color, var(--gold)), 0 0 32px var(--led-color, var(--gold));
+    box-shadow:inset 0 0 14px rgba(0,0,0,.85), 0 4px 10px rgba(0,0,0,.5);
+    position:relative; overflow:hidden;
+    font-size:clamp(1.7rem, 3vw, 2.4rem);
+  }
+  .led-display::after{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(180deg, rgba(0,0,0,.25) 0 2px, transparent 2px 4px);
+    pointer-events:none;
+  }
+  .led-display.gold{ --led-color:var(--gold); }
+  .led-display.cyan{ --led-color:var(--cyan); }
+  .led-display.magenta{ --led-color:var(--magenta); }
+
+  .board-wrapper{
+    flex:1 1 540px;
+    max-width:760px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+
+  .round-total-panel{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .round-label{
+    font-family:var(--font-display);
+    font-size:clamp(.75rem,1.1vw,.95rem);
+    letter-spacing:2px;
+    color:#cfd2ff;
+  }
+
+  /* ===================== TABLERO PRINCIPAL ===================== */
+  .board-frame{
+    position:relative;
+    width:100%;
+    padding:20px;
+    border-radius:24px;
+    background:linear-gradient(150deg,#0d0630,#1c0f4d);
+    border:2px solid var(--gold-dark);
+    box-shadow:0 0 0 4px rgba(0,0,0,.4), 0 10px 40px rgba(0,0,0,.6), 0 0 50px rgba(255,211,77,.12);
+    animation:boardGlow 4s ease-in-out infinite;
+  }
+  @keyframes boardGlow{
+    0%,100%{ box-shadow:0 0 0 4px rgba(0,0,0,.4), 0 10px 40px rgba(0,0,0,.6), 0 0 35px rgba(255,211,77,.10); }
+    50%{ box-shadow:0 0 0 4px rgba(0,0,0,.4), 0 10px 40px rgba(0,0,0,.6), 0 0 60px rgba(255,211,77,.28); }
+  }
+  /* marquesina de "foquitos" en el borde, estilo letrero de TV */
+  .board-frame::before{
+    content:""; position:absolute; inset:0; border-radius:24px;
+    padding:5px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 12px, transparent 12px 26px);
+    -webkit-mask:linear-gradient(#fff,#fff) content-box, linear-gradient(#fff,#fff);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity:.85;
+    animation:chaseLights 1s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes chaseLights{ from{ background-position:0 0; } to{ background-position:38px 0; } }
+
+  .cards-container{
+    display:flex; flex-direction:column; gap:10px;
+    position:relative; z-index:1;
+  }
+
+  .card{
+    height:clamp(56px, 9vw, 78px);
+    perspective:1200px;
+  }
+  .card-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .65s cubic-bezier(.45,.15,.2,1.1);
+    transform-style:preserve-3d;
+    cursor:pointer;
+  }
+  .card.flipped .card-inner{ transform:rotateY(180deg); cursor:default; }
+
+  .card-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border-radius:12px;
+    display:flex; align-items:center;
+  }
+  .card-front{
+    justify-content:center;
+    background:linear-gradient(145deg, var(--card-blue-1), var(--card-blue-2));
+    box-shadow:inset 0 2px 12px rgba(255,255,255,.3), inset 0 -10px 18px rgba(0,0,0,.35), 0 6px 14px rgba(0,0,0,.5);
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .card-front .num{
+    font-family:var(--font-display);
+    font-size:clamp(1.8rem, 3.4vw, 2.8rem);
+    color:#f1f6ff;
+    text-shadow:0 2px 5px rgba(0,0,0,.55);
+  }
+  .card-front:hover{ filter:brightness(1.12); }
+
+  .card-back{
+    transform:rotateY(180deg);
+    justify-content:space-between;
+    background:linear-gradient(145deg, #fff6da, var(--gold));
+    box-shadow:inset 0 2px 14px rgba(255,255,255,.6), 0 6px 14px rgba(0,0,0,.5);
+    padding:0 18px 0 56px;
+    border:1px solid rgba(255,255,255,.4);
+  }
+  .card-back .num-badge{
+    position:absolute; left:10px; top:50%; transform:translateY(-50%);
+    width:30px; height:30px; border-radius:50%;
+    background:var(--bg-purple); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-led); font-weight:700; font-size:.95rem;
+    box-shadow:0 0 0 2px var(--gold-dark);
+  }
+  .answer-text{
+    font-family:var(--font-body); font-weight:700;
+    font-size:clamp(.85rem, 1.7vw, 1.35rem);
+    color:#1a0b3d; text-transform:uppercase;
+    text-align:left; letter-spacing:.3px;
+    padding-right:10px;
+  }
+  .answer-points{
+    font-family:var(--font-led); font-weight:900;
+    font-size:clamp(1rem, 2vw, 1.5rem);
+    color:#1a0b3d;
+    background:rgba(255,255,255,.45);
+    padding:4px 12px; border-radius:8px;
+    min-width:54px; text-align:center;
+    flex-shrink:0;
+  }
+
+  /* ===================== STRIKES ===================== */
+  .strikes-row{
+    display:flex; align-items:center; justify-content:center;
+    gap:14px; margin-top:18px;
+  }
+  .strikes-title{
+    font-family:var(--font-display); letter-spacing:2px;
+    color:#cfd2ff; font-size:clamp(.85rem,1.2vw,1rem);
+  }
+  .strike-slots{ display:flex; gap:10px; }
+  .strike-slot{
+    width:46px; height:46px; border-radius:10px;
+    border:2px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:1.6rem;
+    color:rgba(255,255,255,.15);
+    transition:all .25s ease;
+  }
+  .strike-slot.active{
+    color:var(--red);
+    border-color:var(--red);
+    background:rgba(255,31,61,.12);
+    box-shadow:0 0 14px rgba(255,31,61,.6);
+  }
+  .strike-slot.active::before{ content:"✕"; }
+
+  /* ===================== FLASH DE ERROR (PANTALLA COMPLETA) ===================== */
+  .strike-flash{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(80,0,10,0);
+    pointer-events:none;
+    opacity:0;
+  }
+  .strike-flash.show{
+    animation:flashBg .85s ease-out forwards;
+  }
+  @keyframes flashBg{
+    0%{ opacity:0; background:rgba(120,0,10,0); }
+    15%{ opacity:1; background:rgba(120,0,10,.35); }
+    100%{ opacity:0; background:rgba(120,0,10,0); }
+  }
+  .flash-x{
+    font-family:var(--font-display);
+    font-size:clamp(7rem, 26vw, 16rem);
+    color:var(--red);
+    text-shadow:0 0 30px var(--red), 0 0 70px rgba(255,31,61,.8);
+    transform:scale(.2) rotate(-15deg);
+    opacity:0;
+  }
+  .strike-flash.show .flash-x{
+    animation:flashX .85s cubic-bezier(.2,1.6,.4,1) forwards;
+  }
+  @keyframes flashX{
+    0%{ transform:scale(.2) rotate(-15deg); opacity:0; }
+    25%{ transform:scale(1.15) rotate(4deg); opacity:1; }
+    45%{ transform:scale(1) rotate(0deg); opacity:1; }
+    80%{ transform:scale(1) rotate(0deg); opacity:1; }
+    100%{ transform:scale(.7) rotate(0deg); opacity:0; }
+  }
+
+  /* ===================== PANEL DE CONTROL (MODERADOR) ===================== */
+  .control-panel{
+    position:relative; z-index:1;
+    margin:26px auto 0;
+    max-width:1300px;
+    background:linear-gradient(180deg, #0c0726, #050217);
+    border-top:1px solid rgba(255,211,77,.25);
+    padding:16px 20px 26px;
+    border-radius:20px 20px 0 0;
+  }
+  .control-panel-title{
+    text-align:center;
+    font-family:var(--font-display);
+    letter-spacing:2px;
+    color:var(--gold);
+    font-size:.85rem;
+    margin-bottom:12px;
+    opacity:.85;
+  }
+  .control-groups{
+    display:flex; flex-wrap:wrap; gap:16px;
+    justify-content:center; align-items:center;
+  }
+  .control-group{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    padding:6px 12px;
+    border-left:1px solid rgba(255,255,255,.08);
+  }
+  .control-group:first-child{ border-left:none; }
+
+  .btn{
+    font-family:var(--font-body); font-weight:700;
+    font-size:.85rem; letter-spacing:.5px;
+    padding:11px 18px;
+    border-radius:30px;
+    border:none; cursor:pointer;
+    text-transform:uppercase;
+    transition:transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    color:#0a0420;
+  }
+  .btn:hover{ transform:translateY(-2px); filter:brightness(1.08); }
+  .btn:active{ transform:translateY(0); }
+
+  .btn-gold{ background:linear-gradient(145deg,#ffe28a,var(--gold)); box-shadow:0 4px 14px rgba(255,211,77,.35); }
+  .btn-cyan{ background:linear-gradient(145deg,#8af6ff,var(--cyan)); box-shadow:0 4px 14px rgba(0,229,255,.35); }
+  .btn-magenta{ background:linear-gradient(145deg,#ff9bee,var(--magenta)); box-shadow:0 4px 14px rgba(255,46,196,.35); }
+  .btn-red{ background:linear-gradient(145deg,#ff8a97,var(--red)); color:#2a0008; box-shadow:0 4px 14px rgba(255,31,61,.35); }
+
+  .btn-outline{
+    background:transparent; color:#cfd2ff;
+    border:2px solid rgba(255,255,255,.25);
+  }
+  .btn-outline:hover{ border-color:#fff; }
+
+  .btn-outline-danger{
+    background:transparent; color:var(--red);
+    border:2px solid var(--red);
+  }
+  .btn-outline-danger:hover{ background:rgba(255,31,61,.12); }
+
+  .progress-note{
+    text-align:center; margin-top:12px;
+    font-size:.75rem; color:rgba(255,255,255,.4);
+    letter-spacing:1px;
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:980px){
+    .scoreboard-row{ flex-direction:column; }
+    .team-panel{ flex-direction:row; gap:14px; padding:10px 18px; }
+    .board-wrapper{ order:-1; }
+  }
+  @media (max-width:560px){
+    .card-back{ padding-left:46px; }
+    .control-group{ border-left:none; padding:4px; }
+    .btn{ padding:9px 14px; font-size:.75rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage-bg">
+    <div class="spotlight spotlight-1"></div>
+    <div class="spotlight spotlight-2"></div>
+    <div class="floor-grid"></div>
+  </div>
+
+  <header class="show-header">
+    <h1 class="show-title"><span>100</span> SALVADOREÑOS <span>DIJERON</span></h1>
+    <div class="question-banner">
+      Pregunta <b id="questionIndexLabel">1</b> de <b id="questionTotalLabel">1</b>:
+      <span id="questionText">Cargando...</span>
+    </div>
+  </header>
+
+  <main class="game-area">
+    <div class="scoreboard-row">
+
+      <div class="team-panel">
+        <span class="team-label">EQUIPO 1</span>
+        <div class="led-display cyan" id="team1Score">000</div>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="round-total-panel">
+          <div class="led-display gold" id="roundTotal">000</div>
+        </div>
+
+        <div class="board-frame">
+          <div class="cards-container" id="cardsContainer">
+            <!-- Las tarjetas se generan automáticamente con JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <div class="team-panel">
+        <span class="team-label">EQUIPO 2</span>
+        <div class="led-display magenta" id="team2Score">000</div>
+      </div>
+
+    </div>
+
+    <div class="strikes-row">
+      <div class="strike-slots" id="strikeSlots">
+        <div class="strike-slot" data-slot="0"></div>
+        <div class="strike-slot" data-slot="1"></div>
+        <div class="strike-slot" data-slot="2"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Destello de pantalla completa al marcar un error -->
+  <div class="strike-flash" id="strikeFlash">
+    <div class="flash-x">✕</div>
+  </div>
+
+  <!-- ===================== PANEL DE CONTROL DEL MODERADOR ===================== -->
+  <footer class="control-panel">
+    <div class="control-panel-title">...</div>
+    <div class="control-groups">
+
+      <div class="control-group">
+        <button class="btn btn-red" id="btnStrike"> Strike</button>
+        <button class="btn btn-outline" id="btnUndoStrike">Deshacer Strike </button>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-cyan" id="btnAssign1"> Puntos  Equipo 1</button>
+        <button class="btn btn-magenta" id="btnAssign2"> Puntos  Equipo 2 </button>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-gold" id="btnNextQuestion">Siguiente </button>
+        <button class="btn btn-outline-danger" id="btnResetGame">Reiniciar</button>
+      </div>
+
+  </footer>
+
+  <!-- ===================== SONIDOS ===================== -->
+  <!-- Coloca aquí la ruta de tu archivo de sonido de "campana" (acierto) -->
+  <audio id="soundBell" src="" preload="auto"></audio>
+  <!-- Coloca aquí la ruta de tu archivo de sonido de "zumbido" (error) -->
+  <audio id="soundBuzz" src="" preload="auto"></audio>
+
+<script>
+/* =========================================================================
+   100 SALVADOREÑOS DIJERON — Lógica del juego
+   =========================================================================
+   CÓMO CARGAR TUS PROPIAS PREGUNTAS:
+   Edita el arreglo "gameData" debajo. Cada pregunta es un objeto con:
+     - pregunta: el texto de la pregunta (string)
+     - respuestas: un arreglo de hasta el número de opciones que quieras,
+                   cada una con "texto" y "puntos".
+   El tablero se genera automáticamente según la cantidad de respuestas.
+   ========================================================================= */
+
+const gameData = [
+  {
+    pregunta: "Nombra frases que toda mamá salvadoreña dice",
+    respuestas: [
+      { texto: "Yo no sé qué van a hacer ustedes el día que yo me muera",              puntos: 42 },
+      { texto: "seguí llorando y te voy a dar una razón para que llorés de verdad",                 puntos: 25 },
+      { texto: "Pasa, no te voy a hacer nada",      puntos: 15 },
+      { texto: "Cuando yo tenía tu edad",                puntos: 10 },
+      { texto: "Porque yo digo y punto", puntos: 8  }
+    ]
+  },
+  {
+    pregunta: "Nombra momentos icónicos de la cultura salvadoreña",
+    respuestas: [
+      { texto: "Me gustas Blanca",            puntos: 38 },
+      { texto: "Baja la cámara y te defendes conmigo",          puntos: 27 },
+      { texto: "Soltala Erika",     puntos: 18 },
+      { texto: "Cálmate sirena",   puntos: 11 },
+      { texto: "Querés gaseosa?",      puntos: 6 }
+    ]
+  },
+  {
+    pregunta: "Nombra expresión que usan los salvadoreños para decir que algo esta bueno o bonito",
+    respuestas: [
+      { texto: "Que chivo",            puntos: 38 },
+      { texto: "De toque",          puntos: 27 },
+      { texto: "Chulada",     puntos: 18 },
+      { texto: "Calidad",   puntos: 11 },
+      { texto: "Cachimbóm",      puntos: 6 }
+    ]
+  },
+    {
+    pregunta: "Nombra platillos típicos de El Salvador",
+    respuestas: [
+      { texto: "Pupusas",            puntos: 38 },
+      { texto: "Sopa de Gallina India",          puntos: 27 },
+      { texto: "Tamale",     puntos: 18 },
+      { texto: "Atol Shuco",   puntos: 11 },
+      { texto: "Nuegados",      puntos: 6 }
+    ]
+  }
+  // Agrega más preguntas aquí siguiendo el mismo formato ↑
+];
+
+/* ----------------------------- ESTADO DEL JUEGO ----------------------------- */
+let currentQuestionIndex = 0;
+let roundTotal = 0;
+let strikes = 0;
+let team1Score = 0;
+let team2Score = 0;
+
+/* ----------------------------- REFERENCIAS AL DOM ----------------------------- */
+const questionTextEl   = document.getElementById('questionText');
+const questionIdxEl    = document.getElementById('questionIndexLabel');
+const questionTotalEl  = document.getElementById('questionTotalLabel');
+const cardsContainerEl = document.getElementById('cardsContainer');
+const roundTotalEl     = document.getElementById('roundTotal');
+const team1ScoreEl     = document.getElementById('team1Score');
+const team2ScoreEl     = document.getElementById('team2Score');
+const strikeSlots      = document.querySelectorAll('.strike-slot');
+const strikeFlashEl    = document.getElementById('strikeFlash');
+const soundBellEl      = document.getElementById('soundBell');
+const soundBuzzEl      = document.getElementById('soundBuzz');
+
+/* ----------------------------- SONIDO ----------------------------- */
+function playSound(audioEl){
+  try{
+    if(!audioEl || !audioEl.src) return;
+    audioEl.currentTime = 0;
+    const p = audioEl.play();
+    if(p && p.catch) p.catch(()=>{ /* el navegador bloqueó el autoplay, se ignora */ });
+  }catch(e){ /* no hay archivo de sonido cargado todavía */ }
+}
+
+/* ----------------------------- ANIMACIÓN DE CONTEO (LED) ----------------------------- */
+function animateCount(el, from, to, duration=550){
+  const start = performance.now();
+  function step(now){
+    const progress = Math.min((now - start) / duration, 1);
+    const value = Math.round(from + (to - from) * progress);
+    el.textContent = String(value).padStart(3,'0');
+    if(progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ----------------------------- RENDER DEL TABLERO ----------------------------- */
+function renderQuestion(index){
+  const data = gameData[index];
+
+  questionTextEl.textContent = data.pregunta;
+  questionIdxEl.textContent = index + 1;
+  questionTotalEl.textContent = gameData.length;
+
+  // Reinicia ronda
+  roundTotal = 0;
+  roundTotalEl.textContent = '000';
+  strikes = 0;
+  strikeSlots.forEach(slot => slot.classList.remove('active'));
+
+  // Genera las tarjetas
+  cardsContainerEl.innerHTML = '';
+  data.respuestas.forEach((respuesta, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span class="num">${i + 1}</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="num-badge">${i + 1}</span>
+          <span class="answer-text">${respuesta.texto}</span>
+          <span class="answer-points">${respuesta.puntos}</span>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => revealCard(card, respuesta));
+    cardsContainerEl.appendChild(card);
+  });
+}
+
+/* ----------------------------- REVELAR TARJETA ----------------------------- */
+function revealCard(card, respuesta){
+  if(card.classList.contains('flipped')) return; // ya estaba revelada
+
+  card.classList.add('flipped');
+
+  const nuevoTotal = roundTotal + respuesta.puntos;
+  animateCount(roundTotalEl, roundTotal, nuevoTotal);
+  roundTotal = nuevoTotal;
+
+  playSound(soundBellEl);
+}
+
+/* ----------------------------- ERRORES (STRIKES) ----------------------------- */
+function addStrike(){
+  if(strikes >= 3) return;
+
+  strikeSlots[strikes].classList.add('active');
+  strikes++;
+
+  // Destello de pantalla completa
+  strikeFlashEl.classList.remove('show');
+  // truco para reiniciar la animación
+  void strikeFlashEl.offsetWidth;
+  strikeFlashEl.classList.add('show');
+  setTimeout(() => strikeFlashEl.classList.remove('show'), 900);
+
+  playSound(soundBuzzEl);
+}
+
+function undoStrike(){
+  if(strikes <= 0) return;
+  strikes--;
+  strikeSlots[strikes].classList.remove('active');
+}
+
+/* ----------------------------- ASIGNAR PUNTOS A UN EQUIPO ----------------------------- */
+function assignPoints(team){
+  if(roundTotal === 0) return;
+
+  if(team === 1){
+    const nuevo = team1Score + roundTotal;
+    animateCount(team1ScoreEl, team1Score, nuevo);
+    team1Score = nuevo;
+  } else {
+    const nuevo = team2Score + roundTotal;
+    animateCount(team2ScoreEl, team2Score, nuevo);
+    team2Score = nuevo;
+  }
+
+  animateCount(roundTotalEl, roundTotal, 0);
+  roundTotal = 0;
+}
+
+/* ----------------------------- SIGUIENTE PREGUNTA ----------------------------- */
+function nextQuestion(){
+  currentQuestionIndex = (currentQuestionIndex + 1) % gameData.length;
+  renderQuestion(currentQuestionIndex);
+}
+
+/* ----------------------------- REINICIAR JUEGO COMPLETO ----------------------------- */
+function resetGame(){
+  const confirmar = confirm('¿Reiniciar el juego completo? Esto borrará el marcador de ambos equipos.');
+  if(!confirmar) return;
+
+  team1Score = 0;
+  team2Score = 0;
+  team1ScoreEl.textContent = '000';
+  team2ScoreEl.textContent = '000';
+  currentQuestionIndex = 0;
+  renderQuestion(currentQuestionIndex);
+}
+
+/* ----------------------------- EVENTOS DEL PANEL DE CONTROL ----------------------------- */
+document.getElementById('btnStrike').addEventListener('click', addStrike);
+document.getElementById('btnUndoStrike').addEventListener('click', undoStrike);
+document.getElementById('btnAssign1').addEventListener('click', () => assignPoints(1));
+document.getElementById('btnAssign2').addEventListener('click', () => assignPoints(2));
+document.getElementById('btnNextQuestion').addEventListener('click', nextQuestion);
+document.getElementById('btnResetGame').addEventListener('click', resetGame);
+
+/* ----------------------------- INICIO ----------------------------- */
+renderQuestion(currentQuestionIndex);
+</script>
+</body>
+</html>
